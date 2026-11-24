@@ -368,7 +368,7 @@ community = box('''  <h3>Tools</h3>
 # Je Eintrag: (Sprache, Flagge in assets/img/flags/ oder None, Adresse, Anbieter, Beschreibung); Englisch zuerst, dann alphabetisch.
 game_downloads = [
  ('English', 'en', 'https://archive.org/details/zax-the-alien-hunter-flt', 'archive.org', ''),
- ('Chinese', 'zh', 'https://archive.org/details/ZTAHChs', 'archive.org', ''),
+ ('Chinese', 'zh', 'https://archive.org/details/Zax_CS', 'archive.org', ''),
  ('French', 'fr', 'https://archive.org/details/Zax_FR', 'archive.org', ''),
  ('German', 'de', 'https://archive.org/details/Zax_DE', 'archive.org', ''),
  ('Polish', 'pl', 'https://archive.org/details/zax_20210926', 'archive.org', ''),
