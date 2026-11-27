@@ -361,7 +361,7 @@ community = box('''  <h3>Tools</h3>
   <h3>Fix packs and language packs</h3>
   <p>Each ZIP holds one <code>.RED</code> file and a README. Put the <code>.RED</code> file into the game folder next to <code>Zax.exe</code> and <code>DATA.dat</code> – the game loads every <code>.RED</code> file there in alphabetical order. Use one language at a time; the level fixes combine with any of them. All packs need the original game.</p>
   <ul class="downloads">
-''' + ''.join(f'''    <li><a href="{REL}{f}"><b>{n}</b></a> ({size(f)}) – {t}</li>
+''' + ''.join(f'''    <li id="{f[:-4].lower().replace('_', '-')}"><a href="{REL}{f}"><b>{n}</b></a> ({size(f)}) – {t}</li>
 ''' for f, n, t in packs) + '''  </ul>
   <p class="small">Fan-made tools and packs, not affiliated with the rights holders. Checksums: <a href="https://github.com/eggi36/zax-game.com/releases/tag/downloads">release page</a>. More projects around the game are listed on the <a href="projects.html">Projects</a> page.</p>''')
 # Vollversionen des Spiels: nur externe Links, nichts davon liegt auf dieser Seite oder im Release.
@@ -369,6 +369,7 @@ community = box('''  <h3>Tools</h3>
 game_downloads = [
  ('English', 'en', 'https://archive.org/details/zax-the-alien-hunter-flt', 'archive.org', ''),
  ('Chinese', 'zh', 'https://archive.org/details/Zax_CS', 'archive.org', ''),
+ ('Czech', 'cs', 'https://archive.org/details/score114cd/Score_2003-08_114_cd2.jpg', 'archive.org', 'The game itself is in English; only the manual and the inlay are in Czech. For Czech texts in the game, use the community <a href="#zax-languagepack-czech">Czech language pack</a>.'),
  ('French', 'fr', 'https://archive.org/details/Zax_FR', 'archive.org', ''),
  ('German', 'de', 'https://archive.org/details/Zax_DE', 'archive.org', ''),
  ('Italian', 'it', 'https://archive.org/details/Zax_IT', 'archive.org', 'Only the manual and the cover of the DVD case are in Italian; the game itself is in English.'),
@@ -399,7 +400,8 @@ dl = sections('Downloads', [('game', 'Game Downloads', game_dl), ('community', '
 page('downloads.html', 'Downloads', 'Downloads', dl, 'downloads.html')
 
 # ---------------------------------------------------------------- News & Links (+ Developer Logs)
-news_site = [('2026-11-27', 'New in <a href="downloads.html#game">Game Downloads</a>: the Italian edition, distributed by Koch Media. Only the manual and the cover of the DVD case are in Italian; the game itself is in English.'),
+news_site = [('2026-11-27', 'New in <a href="downloads.html#game">Game Downloads</a>: the Czech edition, the full version on the cover CD of the magazine <i>Score</i> 114 (August 2003). Only the manual and the inlay are in Czech; the game itself is in English – the community <a href="downloads.html#zax-languagepack-czech">Czech language pack</a> translates it.'),
+             ('2026-11-27', 'New in <a href="downloads.html#game">Game Downloads</a>: the Italian edition, distributed by Koch Media. Only the manual and the cover of the DVD case are in Italian; the game itself is in English.'),
              ('2026-11-19', 'The screenshot gallery of 2003 in the <a href="archive.html#websites">Archive</a> now has all nine multiplayer pictures: the eight that were never archived are shown from GameStar\'s brighter copies of the same screenshots, scaled and colour-matched to the archived thumbnails.'),
              ('2026-11-19', 'The <a href="downloads.html#game">French full version</a> in Downloads now links to archive.org.'),
              ('2026-11-18', 'The <a href="news-links.html#development-news">Development News</a> now start in 1998: the first news about Zax from the Reflexive news page, from the start of development on 1998-04-02. The news page itself is in the <a href="archive.html#websites">Archive</a>, with the first Zax page of 1998.'),
