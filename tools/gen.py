@@ -371,6 +371,7 @@ game_downloads = [
  ('Chinese', 'zh', 'https://archive.org/details/Zax_CS', 'archive.org', ''),
  ('French', 'fr', 'https://archive.org/details/Zax_FR', 'archive.org', ''),
  ('German', 'de', 'https://archive.org/details/Zax_DE', 'archive.org', ''),
+ ('Italian', 'it', 'https://archive.org/details/Zax_IT', 'archive.org', 'Only the manual and the cover of the DVD case are in Italian; the game itself is in English.'),
  ('Polish', 'pl', 'https://archive.org/details/zax_20210926', 'archive.org', ''),
  ('Russian', 'ru', 'https://www.old-games.ru/game/download/2011.html', 'old-games.ru', ''),
  ('Spanish', 'es', 'https://archive.org/details/Zax_ES', 'archive.org', ''),
@@ -398,7 +399,8 @@ dl = sections('Downloads', [('game', 'Game Downloads', game_dl), ('community', '
 page('downloads.html', 'Downloads', 'Downloads', dl, 'downloads.html')
 
 # ---------------------------------------------------------------- News & Links (+ Developer Logs)
-news_site = [('2026-11-19', 'The screenshot gallery of 2003 in the <a href="archive.html#websites">Archive</a> now has all nine multiplayer pictures: the eight that were never archived are shown from GameStar\'s brighter copies of the same screenshots, scaled and colour-matched to the archived thumbnails.'),
+news_site = [('2026-11-27', 'New in <a href="downloads.html#game">Game Downloads</a>: the Italian edition, distributed by Koch Media. Only the manual and the cover of the DVD case are in Italian; the game itself is in English.'),
+             ('2026-11-19', 'The screenshot gallery of 2003 in the <a href="archive.html#websites">Archive</a> now has all nine multiplayer pictures: the eight that were never archived are shown from GameStar\'s brighter copies of the same screenshots, scaled and colour-matched to the archived thumbnails.'),
              ('2026-11-19', 'The <a href="downloads.html#game">French full version</a> in Downloads now links to archive.org.'),
              ('2026-11-18', 'The <a href="news-links.html#development-news">Development News</a> now start in 1998: the first news about Zax from the Reflexive news page, from the start of development on 1998-04-02. The news page itself is in the <a href="archive.html#websites">Archive</a>, with the first Zax page of 1998.'),
              ('2026-11-18', 'Seven early screenshots of January 2001 – the series of the developer\'s site, also shown by GameSpot – are now in the <a href="archive.html#screens-2001">Archive</a>, also on the screenshot pages of the 2001 versions. The first Zax page of 1998 shows its small pictures again, scaled down from the Score cover CD pictures, and the screenshot gallery of 2003 has four more pictures, found on jowood.com.'),

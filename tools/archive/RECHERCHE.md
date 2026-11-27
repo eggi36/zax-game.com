@@ -183,14 +183,14 @@ Gesucht am 20.11.2026, ohne Download-Fund.
     Die CD ist nur englisch beschriftet („Made in EU“).
     - EAN 9006113065036 (Rückseite). Die Websuche nach der EAN ergab nichts.
     - Auf den CD-Bildern bei MobyGames hat die CD dieselbe Gestaltung wie die anderen JoWooD-CDs, aber eine eigene Nummer:
-      Italien anscheinend `ROZAX00006LAB`, Großbritannien `ROZAX00003LAB`, Deutschland (beide Ausgaben) `ROZAX00004LAB`.
-      Die Nummern sind aus kleinen Bildern abgelesen; die deutsche CD mit deutschen Daten trägt eine eigene Nummer.
+      Italien `ROZAX00006LAB` (am Exemplar bestätigt, 27.11.2026; dieselbe Nummer auf dem MobyGames-Bild), Großbritannien `ROZAX00003LAB`, Deutschland (beide Ausgaben) `ROZAX00004LAB`.
+      Die Nummern für Großbritannien und Deutschland sind aus kleinen Bildern abgelesen; die deutsche CD mit deutschen Daten trägt eine eigene Nummer.
       Wofür die eigene Nummer steht (anderes Presswerk, anderer Build, zusätzliche Dateien wie ein italienisches
       Handbuch als PDF?), ist offen. Laut spaziogames ist das Spiel selbst englisch; den Inhalt der CD prüft das bestellte Exemplar.
     - **Sprache: Englisch.** Die Kritik bei spaziogames in der Fassung vom 27.03.2009 (Internet Archive,
       `spaziogames.it/recensioni_videogiochi/console_pc/645/zax-the-alien-hunter.aspx`) nennt im Infokasten
       „Distributore: Koch Media – Versione: Europea – Lingua: Inglese“. Die heutige Fassung der Seite hat den Kasten nicht mehr.
-    - Ein Exemplar ist bestellt (Stand 20.11.2026); daran Handbuch und CD-Inhalt prüfen.
+    - Ein Exemplar liegt vor (seit 27.11.2026); CD-Nummer bestätigt. Noch offen: Sprache des Handbuchs und Inhalt der CD.
     - Sonst gibt es keine Belege. Gesucht wurde im Internet Archive (Sprache ita, italiano/italia, italienische Zeitschriften)
       und im Netz (Koch Media, „in italiano“, Kritiken).
     - multiplayer.it (Kritik vom 30.09.2001, `multiplayer.it/recensioni/zax-the-alien-hunter.html`, 13 Bilder 640×480 unter
