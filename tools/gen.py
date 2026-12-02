@@ -9,6 +9,7 @@ SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # Repo-Wurz
 # Menü im Monitor (max. 7 Einträge). (Datei, Menütext, Text für die Punktmatrix-Anzeige)
 MENU = [
     ('the-game.html',         'The Game',         'The Game'),
+    ('zax-redone.html',       'Zax Redone',       'Zax Redone'),
     ('downloads.html',        'Downloads',        'Downloads'),
     ('news-links.html',       'News & Links',     'News & Links'),
     ('projects.html',         'Projects',         'Projects'),
@@ -92,7 +93,14 @@ def ps(*paras):
 home = row(img('assets/img/missionb_zelon.jpg', 'Zelon'), box(ps(
     'Welcome to a fan site for <b>Zax: The Alien Hunter</b>, the isometric action adventure by Reflexive Entertainment, published by JoWooD Productions in 2001.',
     'The look of this site is rebuilt from the official zax-game.com – the navigation bar, the fonts of Zelon\'s ship computer and the blue frames are taken from the original files. The original websites themselves can be visited in the <a href="archive.html">Archive</a>.',
-    'Besides the game information you will find my own <a href="projects.html">projects</a> around the game: tools for the file formats, a level editor, a launcher and a decompilation project.'), 'Welcome, hunter'))
+    'Besides the game information you will find my own <a href="projects.html">projects</a> around the game: tools for the file formats, a level editor, a launcher and a decompilation project – and <a href="zax-redone.html">Zax – Redone</a>, the game rebuilt for modern computers.'), 'Welcome, hunter'))
+# Hinweis auf Zax Redone, gleich nach der Begrüßung (Icon aus Zax.app im Rahmen der Textboxen, CSS .framed)
+home += '\n' + row('<a class="framed" href="zax-redone.html"><img src="assets/img/redone/zax-redone-icon.webp" width="177" height="187" alt="Zax – Redone"></a>', box(
+    ps('<b>The cult shooter from 2001 returns:</b> the original game, rebuilt for modern computers – native on Mac and Windows, '
+       'in widescreen, with gamepad support, bots for multiplayer, the lost beta HUD of 2001, more than 25 bug fixes and a level editor in the game. '
+       'Every new feature can be switched: if you like, play everything exactly as it was back then.',
+       '<a href="zax-redone.html"><b>Read more about Zax – Redone</b></a>')
+    + '\n  <p class="coming">Coming soon</p>', 'Coming soon: Zax – Redone'))
 home += '\n' + row(img('assets/img/missionb_zax.jpg', 'Zax'), box(ps(
     '"Zax – The Alien Hunter" is a futuristic explorer on a solitary mission of wealth acquisition when he crash lands on a hostile, uncharted planet. With his ship suffering from rampant system failures due to the crash, Zax has no choice but to try and navigate this backwater world until he can acquire the necessary resources to repair his ship and escape with his life.',
     'With no military training and only his wit and determination to sustain him, Zax relies heavily on the help of his ship\'s artificial intelligence, Zelon, to serve as his second set of eyes and ears and to supply him with the items he needs to survive.',
@@ -400,7 +408,8 @@ dl = sections('Downloads', [('game', 'Game Downloads', game_dl), ('community', '
 page('downloads.html', 'Downloads', 'Downloads', dl, 'downloads.html')
 
 # ---------------------------------------------------------------- News & Links (+ Developer Logs)
-news_site = [('2026-11-27', 'New in <a href="downloads.html#game">Game Downloads</a>: the Czech edition, the full version on the cover CD of the magazine <i>Score</i> 114 (August 2003). Only the manual and the inlay are in Czech; the game itself is in English – the community <a href="downloads.html#zax-languagepack-czech">Czech language pack</a> translates it.'),
+news_site = [('2026-12-02', 'New page: <a href="zax-redone.html">Zax Redone</a> – the original game rebuilt for modern computers, coming soon: native on Mac and Windows, widescreen, gamepad, bots, the beta HUD of 2001 and a level editor in the game.'),
+             ('2026-11-27', 'New in <a href="downloads.html#game">Game Downloads</a>: the Czech edition, the full version on the cover CD of the magazine <i>Score</i> 114 (August 2003). Only the manual and the inlay are in Czech; the game itself is in English – the community <a href="downloads.html#zax-languagepack-czech">Czech language pack</a> translates it.'),
              ('2026-11-27', 'New in <a href="downloads.html#game">Game Downloads</a>: the Italian edition, distributed by Koch Media. Only the manual and the cover of the DVD case are in Italian; the game itself is in English.'),
              ('2026-11-19', 'The screenshot gallery of 2003 in the <a href="archive.html#websites">Archive</a> now has all nine multiplayer pictures: the eight that were never archived are shown from GameStar\'s brighter copies of the same screenshots, scaled and colour-matched to the archived thumbnails.'),
              ('2026-11-19', 'The <a href="downloads.html#game">French full version</a> in Downloads now links to archive.org.'),
@@ -487,6 +496,88 @@ pj_c = box('  <p>Projects by other fans.</p>\n' + ''.join(
 pj = sections('Projects', [('my-projects', 'My Projects', pj), ('community-projects', 'Community Projects', pj_c)])
 page('projects.html', 'Projects', 'Projects', pj, 'projects.html')
 
+# ---------------------------------------------------------------- Zax Redone (eigenes Projekt, noch nicht erschienen)
+# Bilder in assets/img/redone/: <name>.webp in voller Größe, <name>_small.webp (760 px breit) für die Galerie.
+# beta-hud-vs-zssNN.webp: links die Beta-Aufnahme ZSSNN (Januar 2001), rechts dieselbe Stelle in Redone mit Beta-HUD
+# (Beschriftungsleiste der Vorlage abgeschnitten).
+RD = 'assets/img/redone/'
+def rd_fig(name, cap, small=True):
+    s = RD + name + ('_small' if small else '') + '.webp'
+    return (f'    <figure><a class="pic" href="{RD}{name}.webp" target="_blank" rel="noopener">{img(s, cap)}</a>'
+            f'<figcaption>{cap}</figcaption></figure>\n')
+def rd_gallery(cls, figs): return f'  <div class="gallery renders {cls}">\n' + ''.join(figs) + '  </div>\n'
+def rd_list(items): return '  <ul>\n' + ''.join(f'    <li>{i}</li>\n' for i in items) + '  </ul>\n'
+rd_intro = box(ps(
+    '<b>The cult shooter from 2001 returns:</b> the original, rebuilt from the ground up for modern computers. '
+    'Every new feature can be switched. If you like, play everything exactly as it was back then.')
+    + '\n  <p class="coming">Coming soon</p>', 'Zax: The Alien Hunter – Redone')
+rd_feat = [
+ ('Finally playable again: native on Mac and Windows', [
+   'Runs natively on Mac and Windows, no compatibility mode, no emulation',
+   'Windowed or full screen, VSync, selectable renderer'], ''),
+ ('Widescreen and high resolutions, without the blur', [
+   'True widescreen resolutions in any aspect ratio: see more of the world instead of a stretched 640×480',
+   'World and menus/HUD scaled separately, razor sharp',
+   'New zoom view for an overview of the battlefield',
+   'Continuous HUD bar, even on wide screens',
+   'Livelier map edges: where the wider view used to show bare ground, the jungle now grows. Gameplay is unchanged.'],
+   rd_gallery('two', [rd_fig('widescreen-hud-bar', '1920×1080: the HUD bar runs across the whole screen.'),
+                      rd_fig('widescreen-hud-original-width', 'The same scene with the HUD at its original width.'),
+                      rd_fig('map-edge-bare', 'A map edge as before: bare ground where the wider view reaches past the level.'),
+                      rd_fig('map-edge-jungle', 'The same edge in Redone: the jungle grows on.'),
+                      rd_fig('configure-video', 'Video settings: aspect ratio, resolution and separate scaling for the world and for menus and HUD.')])),
+ ('Made for the couch: full gamepad support', [
+   'Twin-stick controls: walk with the left stick, aim with the right',
+   'Free 360° movement: Zax walks smoothly in any direction the stick points',
+   'Walking speed and aiming distance follow how far you push the stick',
+   'Subtle aim assist in single player',
+   'Menus, inventory, conversations and crafting fully playable with the pad',
+   'Crosshair and mouse pointer disappear when you don\'t need them',
+   'In preparation: arcade-style firing straight from the right stick'], ''),
+ ('The lost beta look, as an option', [
+   'Play with the HUD of the never-released beta version: large weapon picture, compass and mine display'],
+   rd_gallery('two', [rd_fig('beta-hud-widescreen', 'The beta HUD in widescreen.')])
+   + '  <p>How close it comes: see the <a href="#beta-hud">comparison with the beta screenshots of 2001</a>.</p>\n'),
+ ('Multiplayer revived, with bots', [
+   'LAN parties work again',
+   'Bots fill the arena in Deathmatch and Capture the Flag; you choose their number, skill and names'],
+   rd_gallery('two', [rd_fig('lan-bots', 'Deathmatch against bots, in the original 640×480.', small=False)])),
+ ('More than 25 bugs of the original fixed', [
+   'Crashes fixed, e.g. when quitting during a movie',
+   'Gameplay bugs corrected: the shield lets excess damage through, refused pickups stay on the ground, only one player can carry the flag in Capture the Flag',
+   'Cleaner 16-bit graphics: smoother ground, cleaner edges, correct colours',
+   '3D sound heard from the centre of the view',
+   'Every fix can be switched off individually'],
+   rd_gallery('two', [rd_fig('advanced-configuration-fixes', 'The fixes, each with its own switch.')])),
+ ('Level editor built into the game', [
+   'Jump from the running game straight into the editor, by key or from the game menu',
+   'Build and rework maps and try them out instantly',
+   'Tools for aligning, replacing and copying, plus a scrapbook of ready-made decoration groups',
+   'Path checks use the game\'s own logic'],
+   rd_gallery('two', [rd_fig('level-editor', 'The editor in the running game: tools and the properties of the selected object.'),
+                      rd_fig('level-editor-overview', 'Zoomed out: the whole Village Main map of mission 7.')])),
+ ('Languages and editions', [
+   'Runs with every language edition of the game',
+   'Optional packs, freely combinable:<ul><li>corrected English, German, French, Spanish, Polish, Russian and Chinese texts and data</li>'
+   '<li>a fan-made Czech translation</li><li>fixes for script errors in ten levels</li></ul>'], ''),
+ ('Settings that make sense', [
+   'Everything adjustable comfortably in the game, with a short explanation for every option. No more fiddling with config files.'], ''),
+]
+rd_features = '\n'.join(box(rd_list(items) + extra, html.escape(head)) for head, items, extra in rd_feat)
+rd_zss = [('01', 'Laser maze in a cave', 'Water Secret Cave'), ('02', 'Wooden bridge in the jungle', 'Village Main'),
+          ('03', 'Jungle path', 'Village Main'), ('05', 'Deep in the caves', 'Monster Cave'),
+          ('06', 'Korbo village with fires', 'Sacrifice Main'), ('07', 'Village square', 'Mining Map 1')]
+rd_beta = box(
+    '  <p>Before the release, Zax had a different HUD: a large picture of the weapon, a compass and a display for mines. '
+    'It is known only from the <a href="archive.html#screens-2001">screenshots of January 2001</a>. Redone rebuilds it as an option. '
+    'Each picture shows the beta screenshot on the left and Redone with the beta HUD at the same place on the right; '
+    'the maps themselves changed before the release.</p>\n'
+    + rd_gallery('one', [rd_fig(f'beta-hud-vs-zss{n}', f'{html.escape(t)} – left: beta, January 2001 (ZSS{n}); right: Redone, map {html.escape(m)}', small=False)
+                         for n, t, m in rd_zss]))
+rd = sections('Zax Redone', [('overview', 'Overview', rd_intro), ('features', 'Features', rd_features), ('beta-hud', 'Beta HUD', rd_beta)])
+rd += '\n' + box('  <p class="coming">Zax – Redone. Coming soon.</p>')
+page('zax-redone.html', 'Zax Redone', 'Zax Redone', rd, 'zax-redone.html')
+
 # ---------------------------------------------------------------- Archive
 ZGA = 'archive/zax-game.com_2004/english/'
 def link_list(items): return ', '.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for u, t in items)
@@ -570,6 +661,7 @@ def sm_list(items):
 SITEMAP = [
  ('index.html', 'Homepage', []),
  ('the-game.html', 'The Game', [(f'the-game.html#{a}', t, []) for a, t, _ in GAME_SECTIONS]),
+ ('zax-redone.html', 'Zax Redone', [('zax-redone.html#overview', 'Overview', []), ('zax-redone.html#features', 'Features', []), ('zax-redone.html#beta-hud', 'Beta HUD compared with the screenshots of 2001', [])]),
  ('downloads.html', 'Downloads', [('downloads.html#game', 'Game downloads – full versions (external links)', []), ('downloads.html#cdkey-generator', 'CD key generator', []), ('downloads.html#community', 'Community downloads – tools, fix packs and language packs', []),
                                    ('downloads.html#official', 'Official downloads – demos and the French patch', []),
                                    ('https://github.com/eggi36/zax-game.com/releases/tag/downloads', 'Release page with all files and checksums', [])]),

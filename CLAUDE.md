@@ -10,6 +10,8 @@ Kommunikation mit dem Nutzer auf Deutsch; die Website selbst ist nur auf Englisc
   Schrift und Zeilenhöhe des Menüs skalieren mit der Zahl der Einträge (CSS `--n`), die Fläche ist immer gefüllt.
   „The Game“ (`the-game.html`) ist wie ein Handbuch gegliedert (`GAME_SECTIONS`): Overview, Story, Characters, Weapons, Interface, Screenshots, FAQ. Figuren und Waffen führen die Texte von reflexive.net (2001) und zax-game.com (2002–2004) je Eintrag zusammen.
   Unused Content (Abschnitt im Archiv, `archive.html#unused-content`): Daten aus der Modellübersicht (Artefakt) in `tools/unused_models.json` (je Kategorie), Bilder in `assets/img/unused/<kategorie>/`.
+- „Zax Redone“ (`zax-redone.html`): Seite zum eigenen, noch nicht erschienenen Projekt Zax – Redone. Bilder in `assets/img/redone/`
+  (`<name>.webp` groß, `<name>_small.webp` 760 px für die Galerie; `beta-hud-vs-zssNN.webp` = Beta-Aufnahme links, Redone mit Beta-HUD rechts).
 - Logbücher: `tools/logs.json`.
 - `tools/gen.py` bricht ab, wenn eine erzeugte Seite auf eine Datei verweist, die es in genau dieser Schreibweise nicht gibt
   (macOS ignoriert Groß-/Kleinschreibung, GitHub Pages nicht).
