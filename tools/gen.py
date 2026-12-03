@@ -376,16 +376,17 @@ community = box('''  <h3>Tools</h3>
 # Je Eintrag: (Sprache, Flagge in assets/img/flags/ oder None, Adresse, Anbieter, Beschreibung); Englisch zuerst, dann alphabetisch.
 game_downloads = [
  ('English', 'en', 'https://archive.org/details/zax-the-alien-hunter-flt', 'archive.org', ''),
- ('Chinese', 'zh', 'https://archive.org/details/Zax_CS', 'archive.org', ''),
- ('Czech', 'cs', 'https://archive.org/details/score114cd/Score_2003-08_114_cd2.jpg', 'archive.org', 'The game itself is in English; only the manual and the inlay are in Czech. For Czech texts in the game, use the community <a href="#zax-languagepack-czech">Czech language pack</a>.'),
- ('French', 'fr', 'https://archive.org/details/Zax_FR', 'archive.org', ''),
- ('German', 'de', 'https://archive.org/details/Zax_DE', 'archive.org', ''),
- ('Italian', 'it', 'https://archive.org/details/Zax_IT', 'archive.org', 'Only the manual and the cover of the DVD case are in Italian; the game itself is in English.'),
+ ('English (UK edition)', 'uk', 'https://archive.org/details/Zax_UK', 'archive.org', 'Build 1308 · Manual · Scans'),
+ ('Chinese', 'zh', 'https://archive.org/details/Zax_CS', 'archive.org', 'Build 1314 · Manual · Scans'),
+ ('Czech', 'cs', 'https://archive.org/details/score114cd/Score_2003-08_114_cd2.jpg', 'archive.org', 'Manual · Scans · English game, Czech manual and inlay · <a href="#zax-languagepack-czech">Czech language pack</a>'),
+ ('French', 'fr', 'https://archive.org/details/Zax_FR', 'archive.org', 'Build 1309 · Manual · Scans'),
+ ('German', 'de', 'https://archive.org/details/Zax_DE', 'archive.org', 'Build 1305 · Manual · Scans'),
+ ('Italian', 'it', 'https://archive.org/details/Zax_IT', 'archive.org', 'Build 1308 · Manual · Scans · English game, Italian manual and DVD cover'),
  ('Polish', 'pl', 'https://archive.org/details/zax_20210926', 'archive.org', ''),
  ('Russian', 'ru', 'https://www.old-games.ru/game/download/2011.html', 'old-games.ru', ''),
- ('Spanish', 'es', 'https://archive.org/details/Zax_ES', 'archive.org', ''),
+ ('Spanish', 'es', 'https://archive.org/details/Zax_ES', 'archive.org', 'Build 1309 · Manual · Scans'),
 ]
-# Flaggen im Stil der Sprachwahl von zax-game.com (en.gif = flag_uk.gif dort); ohne Flagge bleibt der Platz frei
+# Flaggen im Stil der Sprachwahl von zax-game.com (en.gif = flag_uk.gif dort, zeigt aber die US-Flagge; uk.gif selbst gebaut); ohne Flagge bleibt der Platz frei
 def flag(code):
     return img(f'assets/img/flags/{code}.gif', '') if code else '<span class="noflag"></span>'
 def game_item(lang, code, u, h, t):
