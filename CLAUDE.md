@@ -28,6 +28,7 @@ Kommunikation mit dem Nutzer auf Deutsch; die Website selbst ist nur auf Englisc
 - `assets/fonts/` – „Zelon Dots“ (Punktmatrix) und „Zelon Bold“, aus den SWF-Schriften nachgebaut;
   Bau-Skripte in `tools/fonts/`.
 - `assets/snd/` – Original-Töne aus top_nav.swf (hover, typing, zap, crackle).
+- `favicon.ico` (Wurzel) und `assets/ui/apple-touch-icon.png` erzeugt `tools/favicon.py` aus dem Zax-Icon (`assets/img/redone/zax-redone-icon.webp`).
 
 ## Archiv (`archive/`)
 - Originalseiten aus dem Internet Archive: reflexive.net/Zax (Dez 1998, Jan/Apr/Dez 2001, 2003), zax-game.com und die Zax-Seite auf jowood.com (Jan 2003).

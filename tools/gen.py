@@ -27,6 +27,19 @@ def img(src, alt='', cls=None):
     c = f' class="{cls}"' if cls else ''
     return f'<img src="{src}" width="{w}" height="{h}" alt="{html.escape(alt)}"{c}>'
 
+# Beschreibung je Seite für Suchmaschinen (<meta name="description">, etwa 150 Zeichen)
+DESCRIPTIONS = {
+    'index.html': 'Fan site for Zax: The Alien Hunter (2001) by Reflexive Entertainment: game info, downloads, fix packs, the archived official sites and Zax – Redone.',
+    'the-game.html': 'Zax: The Alien Hunter, explained like a manual: overview, story, characters, weapons, interface, screenshots and FAQ – from the developer\'s and the official site.',
+    'downloads.html': 'Downloads for Zax: The Alien Hunter: links to the full version in many editions, a CD key generator, fix packs, language packs, demos, a patch and wallpapers.',
+    'news-links.html': 'News about Zax: The Alien Hunter – site news, the development news of 1998–2001, the developer logs and links to other Zax sites.',
+    'logs.html': 'The developer logs of Zax: The Alien Hunter – the programmer\'s, artist\'s and level designer\'s logs from the development at Reflexive Entertainment.',
+    'projects.html': 'Fan projects for Zax: The Alien Hunter: a launcher, a decompilation, a level editor, file format tools and community projects such as a high-resolution patch.',
+    'zax-redone.html': 'Zax – Redone: the original Zax: The Alien Hunter rebuilt for modern computers – native on Mac and Windows, widescreen, gamepad, bots and the beta HUD of 2001.',
+    'archive.html': 'Archive of Zax: The Alien Hunter: the original websites of reflexive.net, zax-game.com and jowood.com from the Internet Archive, early screenshots and unused content.',
+    'sitemap.html': 'Sitemap of the Zax: The Alien Hunter fan site – all pages and sections at a glance.',
+}
+
 def page(filename, display, title, body, current=None):
     items = ''
     for href, label, disp in MENU:
@@ -40,6 +53,9 @@ def page(filename, display, title, body, current=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} – Zax: The Alien Hunter</title>
+<meta name="description" content="{html.escape(DESCRIPTIONS[filename])}">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="assets/ui/apple-touch-icon.png">
 <link rel="stylesheet" href="{asset('assets/css/zax.css')}">
 </head>
 <body>
@@ -101,12 +117,13 @@ home += '\n' + row('<a class="framed" href="zax-redone.html"><img src="assets/im
        'Every new feature can be switched: if you like, play everything exactly as it was back then.',
        '<a href="zax-redone.html"><b>Read more about Zax – Redone</b></a>')
     + '\n  <p class="coming">Coming soon</p>', 'Coming soon: Zax – Redone'))
-home += '\n' + row(img('assets/img/missionb_zax.jpg', 'Zax'), box(ps(
+home += '\n' + row(img('assets/img/missionb_zax.jpg', 'Zax'), box(ps(  # Text der offiziellen Seite: data-nosnippet, damit Google ihn nicht als Beschreibung nimmt
+
     '"Zax – The Alien Hunter" is a futuristic explorer on a solitary mission of wealth acquisition when he crash lands on a hostile, uncharted planet. With his ship suffering from rampant system failures due to the crash, Zax has no choice but to try and navigate this backwater world until he can acquire the necessary resources to repair his ship and escape with his life.',
     'With no military training and only his wit and determination to sustain him, Zax relies heavily on the help of his ship\'s artificial intelligence, Zelon, to serve as his second set of eyes and ears and to supply him with the items he needs to survive.',
     'He soon discovers that this is a place of ancient religion and wondrous magic and that he has but one potential ally – a downtrodden race that is desperate for help themselves. These people, known as the Korbo, live in a primitive agrarian society and worship an angry god.',
     'A powerful and terrifying god that walks among them.',
-    'A god that is very unhappy with Zax\'s presence.'), 'You\'re in for the adventure of your life…'))
+    'A god that is very unhappy with Zax\'s presence.'), 'You\'re in for the adventure of your life…').replace('<div class="box"', '<div class="box" data-nosnippet', 1))
 home += '\n' + box('''  <div class="credits">
     <div>Developed by<a href="https://web.archive.org/web/2001/http://www.reflexive.net/">''' + img('assets/img/reflexive_logo.gif', 'Reflexive Entertainment') + '''</a></div>
     <div>Published by<a href="https://web.archive.org/web/2002/http://www.jowood.com/">''' + img('assets/img/jowood_logo.gif', 'JoWooD Productions') + '''</a></div>
@@ -375,8 +392,8 @@ community = box('''  <h3>Tools</h3>
 # Vollversionen des Spiels: nur externe Links, nichts davon liegt auf dieser Seite oder im Release.
 # Je Eintrag: (Sprache, Flagge in assets/img/flags/ oder None, Adresse, Anbieter, Beschreibung); Englisch zuerst, dann alphabetisch.
 game_downloads = [
- ('English', 'en', 'https://archive.org/details/zax-the-alien-hunter-flt', 'archive.org', ''),
- ('English (UK edition)', 'uk', 'https://archive.org/details/Zax_UK', 'archive.org', 'Build 1308 · Manual · Scans'),
+ ('English (US edition)', 'en', 'https://archive.org/details/Zax_US', 'archive.org', 'Build 1308 · Manual · Scans'),
+ ('English (UK edition)', 'uk', 'https://archive.org/details/Zax_UK', 'archive.org', 'Build 1308 · Manual · Scans · Game and manual identical to the US edition'),
  ('Chinese', 'zh', 'https://archive.org/details/Zax_CS', 'archive.org', 'Build 1314 · Manual · Scans'),
  ('Czech', 'cs', 'https://archive.org/details/score114cd/Score_2003-08_114_cd2.jpg', 'archive.org', 'Manual · Scans · English game, Czech manual and inlay · <a href="#zax-languagepack-czech">Czech language pack</a>'),
  ('French', 'fr', 'https://archive.org/details/Zax_FR', 'archive.org', 'Build 1309 · Manual · Scans'),
@@ -409,7 +426,8 @@ dl = sections('Downloads', [('game', 'Game Downloads', game_dl), ('community', '
 page('downloads.html', 'Downloads', 'Downloads', dl, 'downloads.html')
 
 # ---------------------------------------------------------------- News & Links (+ Developer Logs)
-news_site = [('2026-12-02', 'New page: <a href="zax-redone.html">Zax Redone</a> – the original game rebuilt for modern computers, coming soon: native on Mac and Windows, widescreen, gamepad, bots, the beta HUD of 2001 and a level editor in the game.'),
+news_site = [('2026-12-10', 'New in <a href="downloads.html#game">Game Downloads</a>: the US and the UK edition, each with build 1308, manual and scans – game and manual of the two are identical. Every edition now shows its build number and what comes with it.'),
+             ('2026-12-02', 'New page: <a href="zax-redone.html">Zax Redone</a> – the original game rebuilt for modern computers, coming soon: native on Mac and Windows, widescreen, gamepad, bots, the beta HUD of 2001 and a level editor in the game.'),
              ('2026-11-27', 'New in <a href="downloads.html#game">Game Downloads</a>: the Czech edition, the full version on the cover CD of the magazine <i>Score</i> 114 (August 2003). Only the manual and the inlay are in Czech; the game itself is in English – the community <a href="downloads.html#zax-languagepack-czech">Czech language pack</a> translates it.'),
              ('2026-11-27', 'New in <a href="downloads.html#game">Game Downloads</a>: the Italian edition, distributed by Koch Media. Only the manual and the cover of the DVD case are in Italian; the game itself is in English.'),
              ('2026-11-19', 'The screenshot gallery of 2003 in the <a href="archive.html#websites">Archive</a> now has all nine multiplayer pictures: the eight that were never archived are shown from GameStar\'s brighter copies of the same screenshots, scaled and colour-matched to the archived thumbnails.'),
